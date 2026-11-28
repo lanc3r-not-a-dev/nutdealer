@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lanc3r.games | Gaming Hub</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --bg: #070b14;
+      --surface: #0e1525;
+      --surface-light: #162138;
+      --primary: #29a3ff;
+      --secondary: #70c4ff;
+      --text: #f3f6fa;
+      --muted: #8b9bb4;
+      --border: rgba(41,163,255,0.16);
+      --radius: 16px;
+      --transition: 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    .section-padding { padding: 110px 0; }
+
+    /* NAVIGATION */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7,11,20,0.9);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.3rem; font-weight: 900; letter-spacing: -1px; }
+    .logo span { color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 35px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 0.85rem; font-weight: 600; transition: var(--transition); }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links .nav-cta {
+      color: #04101f;
+      background: var(--primary);
+      padding: 11px 22px;
+      border-radius: 8px;
+    }
+    .nav-links .nav-cta:hover { background: #66beff; color: #04101f; }
+
+    /* HERO */
+    .hero-wrapper {
+      position: relative;
+      background-image: radial-gradient(rgba(41, 163, 255, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .hero-wrapper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 35%, var(--bg) 85%);
+      pointer-events: none;
+    }
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 680px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 50px;
+      padding-top: 65px;
+      padding-bottom: 65px;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      display: flex;
+      flex-direction: column;
+      font-size: clamp(3.4rem, 7vw, 5.8rem);
+      line-height: 0.92;
+      letter-spacing: -4px;
+      font-weight: 900;
+    }
+    .hero h1 span.accent, .section-heading h2 span, .about-content h2 span, .contact-box h2 span {
+      color: var(--primary);
+    }
+    .hero-content > p { color: var(--muted); max-width: 470px; margin: 25px 0 32px; font-size: 1rem; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 23px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .button-primary { background: var(--primary); color: #04101f; }
+    .button-primary:hover { transform: translateY(-4px); box-shadow: 0 10px 35px rgba(41,163,255,0.28); }
+    .button-secondary { border: 1px solid var(--border); color: var(--text); background: rgba(14, 21, 37, 0.6); }
+    .button-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    .hero-stats {
+      display: flex;
+      gap: 45px;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      max-width: 420px;
+    }
+    .hero-stats div { display: flex; flex-direction: column; }
+    .hero-stats strong { font-size: 1.5rem; color: var(--primary); line-height: 1.2; }
+    .hero-stats span { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.5px; }
+
+    /* HERO VISUAL */
+    .hero-visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .visual-glow {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: var(--primary);
+      filter: blur(130px);
+      opacity: 0.25;
+    }
+    .game-symbol {
+      width: 270px;
+      height: 270px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid rgba(41,163,255,0.45);
+      border-radius: 45px;
+      background: linear-gradient(145deg,#122442,#09101f);
+      transform: rotate(-8deg);
+      box-shadow: 0 0 80px rgba(41,163,255,0.14);
+      animation: float 5s ease-in-out infinite;
+    }
+    .game-symbol > span { font-size: 8.5rem; font-weight: 900; line-height: 1; color: var(--primary); }
+    .game-symbol small { font-size: 0.65rem; letter-spacing: 5px; color: var(--muted); }
+    .symbol-line { height: 2px; width: 100px; background: var(--primary); margin: 8px; }
+    .floating-tag {
+      position: absolute;
+      background: var(--surface-light);
+      border: 1px solid rgba(41,163,255,0.35);
+      padding: 12px 17px;
+      border-radius: 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 2px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      animation: float 4s ease-in-out infinite;
+    }
+    .tag-one { top: 28px; left: 10px; z-index: 3; }
+    .tag-two { bottom: 38px; right: 24px; z-index: 1; }
+
+    /* GAME CARDS */
+    .games-section {
+      background: #0a101d;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 30px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .section-heading h2, .about-content h2, .contact-box h2 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+    .section-heading > p { color: var(--muted); font-size: 0.85rem; }
+
+    .search-bar {
+      width: 100%;
+      max-width: 400px;
+      padding: 13px 18px;
+      margin-bottom: 35px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+    .search-bar:focus { border-color: var(--primary); }
+
+    .games-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 23px; }
+    .game-card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .game-card:hover {
+      transform: translateY(-9px);
+      border-color: rgba(41,163,255,0.65);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    }
+    .game-art {
+      height: 230px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #000000;
+      transition: transform 0.4s ease;
+    }
+    .game-card:hover .game-art img {
+      transform: scale(1.05);
+    }
+    .art-one { background: radial-gradient(circle at center,#12497a,#0c1526 70%); }
+    .art-two { background: radial-gradient(circle at center,#1a3b6e,#0d1424 70%); }
+    .art-three { background: radial-gradient(circle at center,#252b63,#0f1224 70%); }
+    .art-label {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 2;
+      color: rgba(255,255,255,0.85);
+      background: rgba(7,11,20,0.65);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+    .game-info { padding: 23px; display: flex; justify-content: space-between; align-items: center; }
+    .game-info h3 { font-size: 1rem; margin-bottom: 5px; }
+    .game-info p { color: var(--muted); font-size: 0.77rem; }
+    .card-arrow {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--surface-light);
+      color: var(--primary);
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+    .game-card:hover .card-arrow { background: var(--primary); color: #04101f; }
+
+    /* ABOUT */
+    .about-content { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
+    .about-description p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .text-link { display: inline-block; color: var(--primary); font-weight: 700; font-size: 0.85rem; margin-top: 10px; }
+
+    /* CONTACT */
+    .contact-section { padding-top: 30px; }
+    .contact-box {
+      padding: 75px 30px;
+      border: 1px solid rgba(41,163,255,0.3);
+      border-radius: 25px;
+      text-align: center;
+      background: radial-gradient(ellipse at center, rgba(41,163,255,0.13), transparent 70%), var(--surface);
+    }
+    .contact-box h2 { margin-bottom: 32px; }
+
+    /* FOOTER */
+    .footer { border-top: 1px solid var(--border); padding: 30px 0; }
+    .footer-content { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer p, .back-top { font-size: 0.72rem; color: var(--muted); }
+    .back-top:hover { color: var(--primary); }
+
+    /* REPRODUCTOR INTEGRADO (MODAL IFRAME) */
+    .game-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      flex-direction: column;
+    }
+    .game-modal.active {
+      display: flex;
+    }
+    .modal-bar {
+      height: 54px;
+      padding: 0 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .modal-btn {
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .modal-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .modal-btn.close-btn:hover {
+      border-color: #ff4d4d;
+      color: #ff4d4d;
+    }
+    #gameFrame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #000;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-15px) rotate(-5deg); }
+    }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 90px; }
+      .hero-content > p { margin-left: auto; margin-right: auto; }
+      .hero-actions, .hero-stats { justify-content: center; margin-left: auto; margin-right: auto; }
+      .hero-visual { min-height: 350px; }
+      .games-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-content { gap: 35px; }
+    }
+
+    @media (max-width: 600px) {
+      .section-padding { padding: 75px 0; }
+      .hero { min-height: auto; padding-top: 80px; }
+      .hero h1 { letter-spacing: -3px; }
+      .hero-stats { gap: 25px; }
+      .hero-visual { min-height: 310px; }
+      .game-symbol { width: 220px; height: 220px; }
+      .game-symbol > span { font-size: 6.5rem; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
+      .games-grid { grid-template-columns: 1fr; }
+      .game-art { height: 210px; }
+      .about-content { grid-template-columns: 1fr; gap: 25px; }
+      .contact-box { padding: 55px 15px; }
+      .footer-content { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="header">
+    <nav class="navbar container">
+      <a href="#top" class="logo">lanc3r<span>.</span>games</a>
+      <ul class="nav-links">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#games" class="nav-cta">Explore</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero-wrapper">
+    <section class="hero container">
+      <div class="hero-content">
+        <span class="eyebrow">lanc3r on top</span>
+        <h1>
+          <span>JUST</span>
+          <span class="accent">PLAY</span>
+          <span>GAMES</span>
+        </h1>
+        <p>just scroll down and play dude</p>
+        <div class="hero-actions">
+          <a href="#games" class="button button-primary">Explore games →</a>
+          <a href="#about" class="button button-secondary">Learn more</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <p>text so the website looks better</p>
+           </div>
+        </div>
+      </div>
+       
+      <div class="hero-visual">
+        <div class="visual-glow"></div>
+        <div class="floating-tag tag-one">PIRACY</div>
+        <div class="game-symbol">
+          <span>♠</span>
+          <div class="symbol-line"></div>
+          <small>ISN'T</small>
+        </div>
+        <div class="floating-tag tag-two">THAT BAD</div>
+      </div>
+    </section>
+  </div>
+
+  <section id="games" class="games-section section-padding">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2><span>GAMES.</span></h2>
+        </div>
+        <p></p>
+      </div>
+      <div id="search-slot"></div>
+      <div class="games-grid">
+        <a href="fnaf-1.html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">FNaF 1</span>
+            <img src="fnaf1.png" alt="Five Nights at Freddy's 1">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Five Nights at Freddy's 1</h3>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href="fnaf-2.html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">FNaF 2</span>
+            <img src="fnaf2.png" alt="Five Nights at Freddy's 2">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Five Nights at Freddy's 2</h3>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href="fnaf-3.html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">FNaF 3</span>
+            <img src="fnaf3.png" alt="Five Nights at Freddy's 3">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Five Nights at Freddy's 3</h3>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href="fnaf-4.html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">FNaF 4</span>
+            <img src="fnaf4.png" alt="Five Night's at Freddy's 4">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Five Nights at Freddy's 4</h3>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href="fnaf-SL.html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">FNaF SL</span>
+            <img src="fnafSL.png" alt="Sister Location">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Five Nights at Freddy's: Sister Location</h3>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href="fnaf-PS.html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">FNaF PS</span>
+            <img src="fnafPS.png" alt="Pizzeria Simulator">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Five Nights at Freddy's: Pizzeria Simulator</h3>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href="hollow-knight.html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">HK</span>
+            <img src="HK.png" alt="Hollow Knight">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Hollow Knight</h3>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href="DDLC/dokidoki.html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">DDLC</span>
+            <img src="ddlc.png" alt="Doki Doki Literature Club">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Doki Doki Literature Club</h3>
+              <p></p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href="la-madriguera.html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">LM</span>
+            <img src="LM.png" alt="La Madriguera">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>La Madriguera</h3>
+              <p></p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href="https://lanc3r-not-a-dev.github.io/undermytail/play/" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">UT</span>
+            <img src="UT.png" alt="Undertale">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>UNDERTALE</h3>
+              <p></p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href="deltarune.html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">DR</span>
+            <img src="DR.png" alt="Deltarune">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Deltarune</h3>
+              <p></p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href="geometry-dash.html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">GD</span>
+            <img src="GD.png" alt="Geometry Dash">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Geometry Dash</h3>
+              <p></p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">13 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">14 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">15 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">16 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">17 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">18 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">19 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">20 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">21 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">22 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">23 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">24 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">25 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">26 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">27 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">28 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">29 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">30 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">31 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">32 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">33 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">34 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">35 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">36 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">37 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">38 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">39 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">40 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">41 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">42 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">43 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">44 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">45 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">46 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">47 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">48 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">49 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">50 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">51 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-one">
+            <span class="art-label">52 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-two">
+            <span class="art-label">53 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a href=".html" class="game-card">
+          <div class="game-art art-three">
+            <span class="art-label">54 / SOON</span>
+            <img src=".png" alt="Coming soon">
+          </div>
+          <div class="game-info">
+            <div>
+              <h3>Coming soon</h3>
+              <p>Next game loading...</p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section-padding container">
+    <div class="about-content">
+      <div>
+        <span class="eyebrow">lanc3r on top</span>
+        <h2>I DON'T KNOW <span>WHAT TO PUT HERE</span></h2>
+      </div>
+      <div class="about-description">
+        <p>sup, i'm lanc3r, and this is a vibecoded ass website, who reads this bro go and play some bullshit.</p>
+        <p>now im going to the bathroom to take a shit, cya.</p>
+        <a href="#games" class="text-link">click here so you get your ass redirected to the games</a>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="contact-section section-padding container">
+    <div class="contact-box">
+      <span class="eyebrow">THIS IS A GAMES WEBSITE</span>
+      <h2>WHY ARE YOU READING <span>THIS?</span></h2>
+      <a href="#games" class="button button-primary">go and play some games buddy</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <a href="#top" class="logo">lanc3r<span>.</span>games</a>
+      <p>there is no copyright do whatever you want</p>
+      <a href="#top" class="back-top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <div id="gameModal" class="game-modal">
+    <div class="modal-bar">
+      <span id="modalTitle" class="modal-title">Jugando...</span>
+      <div class="modal-actions">
+        <button id="fullscreenBtn" class="modal-btn">⛶ Pantalla completa</button>
+        <button id="closeModalBtn" class="modal-btn close-btn">✕ Volver a lanc3r.games</button>
+      </div>
+    </div>
+    <iframe id="gameFrame" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    const slot = document.getElementById('search-slot');
+    const searchInput = document.createElement('input');
+    searchInput.type = 'text';
+    searchInput.className = 'search-bar';
+    searchInput.placeholder = 'Search games...';
+    slot.appendChild(searchInput);
+
+    searchInput.addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('.game-card').forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+      });
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    const modal = document.getElementById('gameModal');
+    const frame = document.getElementById('gameFrame');
+    const modalTitle = document.getElementById('modalTitle');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const fsBtn = document.getElementById('fullscreenBtn');
+
+    function openGame(url, title, slug) {
+      frame.src = url;
+      modalTitle.textContent = title;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if (slug) history.pushState({ game: slug }, '', '#' + slug);
+    }
+
+    function closeGame() {
+      modal.classList.remove('active');
+      frame.src = '';
+      document.body.style.overflow = '';
+      history.pushState('', document.title, window.location.pathname + window.location.search);
+    }
+
+    document.querySelectorAll('.game-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        const url = this.getAttribute('href');
+        if (!url || url === '.html') return;
+        e.preventDefault();
+        const title = this.querySelector('h3')?.textContent || 'Game';
+        const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+        openGame(url, title, slug);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeGame);
+    fsBtn.addEventListener('click', () => {
+      if (frame.requestFullscreen) frame.requestFullscreen();
+    });
+    window.addEventListener('popstate', () => {
+      if (!location.hash) closeGame();
+    });
+  </script>
+
+</body>
+</html>
